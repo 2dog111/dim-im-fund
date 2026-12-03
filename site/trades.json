@@ -3,6 +3,28 @@
   "updated": "2026-12-03",
   "trades": [
     {
+      "id": 3,
+      "date": "2026-12-03",
+      "side": "buy",
+      "status": "open",
+      "asset": "Silver",
+      "instrument": "XAG/USD",
+      "quantity": {
+        "value": 646.66,
+        "unit": "troy oz",
+        "kg": 20.11
+      },
+      "price": {
+        "value": 46.39,
+        "currency": "USD",
+        "per": "troy oz",
+        "source": "spot XAG/USD 2026-12-03 13:07 UTC"
+      },
+      "total": {
+        "usd": 30000
+      }
+    },
+    {
       "id": 2,
       "date": "2026-12-03",
       "side": "buy",
