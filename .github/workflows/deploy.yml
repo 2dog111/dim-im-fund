@@ -1,0 +1,34 @@
+# Push в main → выкладка site/ на сервер.
+# Секреты: DEPLOY_SSH_KEY (ключ ограничен rrsync каталогом сайта), DEPLOY_KNOWN_HOSTS, DEPLOY_TARGET (user@host).
+name: deploy
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+concurrency:
+  group: deploy-dim-im-fund
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Проверка JSON
+        run: python3 -m json.tool site/trades.json >/dev/null
+      - name: SSH
+        env:
+          KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          KNOWN: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+        run: |
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "$KEY" > ~/.ssh/deploy_key && chmod 600 ~/.ssh/deploy_key
+          printf '%s\n' "$KNOWN" > ~/.ssh/known_hosts
+      - name: rsync
+        env:
+          TARGET: ${{ secrets.DEPLOY_TARGET }}
+        run: rsync -az --delete -e "ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes" site/ "$TARGET:./"
+      - name: Проверка снаружи
+        run: |
+          sleep 2
+          curl -sf "https://dim.im/?ci=$GITHUB_SHA" | grep -q 'Hedge fund'
+          curl -sf https://dim.im/trades.json | python3 -m json.tool >/dev/null

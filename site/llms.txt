@@ -1,0 +1,7 @@
+# DIM.IM
+
+> Hedge fund. Publishes every trade: date, asset, volume and price.
+
+- [Trades](https://dim.im/): newest first
+- [Trades as JSON](https://dim.im/trades.json): the same data for programs and agents
+- Contact: https://t.me/simvim

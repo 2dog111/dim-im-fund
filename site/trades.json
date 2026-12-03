@@ -1,0 +1,56 @@
+{
+  "fund": "DIM.IM",
+  "updated": "2026-12-03",
+  "trades": [
+    {
+      "id": 2,
+      "date": "2026-12-03",
+      "side": "buy",
+      "status": "open",
+      "asset": "Optical fiber G.657.A2 and G.657.A1, 50 km spools",
+      "quantity": {
+        "value": 100,
+        "unit": "spool",
+        "length_km": 5000
+      },
+      "price": {
+        "value": 31.5,
+        "currency": "USD",
+        "per": "km",
+        "approx": true
+      },
+      "total": {
+        "usd": 157300,
+        "approx": true
+      }
+    },
+    {
+      "id": 1,
+      "date": "2026-12-03",
+      "side": "buy",
+      "status": "open",
+      "asset": "ETH put",
+      "instrument": "ETH-25DEC26-1000-P",
+      "venue": "Deribit",
+      "strike_usd": 1000,
+      "expiry": "2026-12-25",
+      "quantity": {
+        "value": 779,
+        "unit": "contract",
+        "contract_size_eth": 1
+      },
+      "price": {
+        "value": 0.0085,
+        "currency": "ETH",
+        "per": "contract",
+        "usd": 12.84
+      },
+      "total": {
+        "usd": 10000,
+        "eth": 6.6215
+      },
+      "underlying_at_entry_usd": 1510.37,
+      "breakeven_usd": 987.16
+    }
+  ]
+}

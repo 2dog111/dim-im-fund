@@ -1,0 +1,21 @@
+# dim.im — сайт хедж-фонда (статика /opt/dim-im-fund, репозиторий 2dog111/dim-im-fund, с 03.12.2026).
+dim.im {
+    encode zstd gzip
+    root * /opt/dim-im-fund
+    @html path / *.html
+    header @html Cache-Control "public, max-age=300"
+    header /fonts/* Cache-Control "public, max-age=31536000, immutable"
+    header {
+        X-Content-Type-Options nosniff
+        Referrer-Policy strict-origin-when-cross-origin
+    }
+    file_server
+    handle_errors 404 {
+        rewrite * /404.html
+        file_server
+    }
+}
+
+www.dim.im {
+    redir https://dim.im{uri} permanent
+}
