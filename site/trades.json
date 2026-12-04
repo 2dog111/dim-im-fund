@@ -1,6 +1,6 @@
 {
   "fund": "DIM.IM",
-  "updated": "2026-12-03",
+  "updated": "2026-12-05",
   "trades": [
     {
       "id": 3,
@@ -50,7 +50,7 @@
       "id": 1,
       "date": "2026-12-03",
       "side": "buy",
-      "status": "open",
+      "status": "closed",
       "asset": "ETH put",
       "instrument": "ETH-25DEC26-1000-P",
       "venue": "Deribit",
@@ -72,7 +72,26 @@
         "eth": 6.6215
       },
       "underlying_at_entry_usd": 1510.37,
-      "breakeven_usd": 987.16
+      "entry": {
+        "date": "2026-12-03",
+        "price_eth": 0.0085,
+        "price_usd": 12.84,
+        "underlying_usd": 1510.37,
+        "cost_usd": 10000.91
+      },
+      "exit": {
+        "date": "2026-12-05",
+        "price_eth": 0.0345,
+        "price_usd": 48.85,
+        "underlying_usd": 1416.04,
+        "proceeds_usd": 38056.78,
+        "source": "Deribit best bid 2026-12-04 23:33 UTC"
+      },
+      "profit": {
+        "usd": 28055.87,
+        "pct": 280.5,
+        "eth": 20.254
+      }
     }
   ]
 }
